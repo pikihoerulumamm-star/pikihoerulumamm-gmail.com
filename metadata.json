@@ -1,0 +1,6 @@
+{
+  "name": "Stanley Marthin Purchasing Control",
+  "description": "Aplikasi monitoring PR Outstanding, Hunting Order, beban kerja PIC, tahap hunting, dan unit kendaraan untuk tim purchasing Stanley Marthin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

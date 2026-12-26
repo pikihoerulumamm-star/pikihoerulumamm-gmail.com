@@ -1,0 +1,133 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Profil pengguna privat yang login menggunakan Google Auth.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "ID unik pengguna Firebase Auth."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120,
+          "description": "Nama tampilan akun Google."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 180,
+          "description": "Alamat email terverifikasi pemilik akun."
+        },
+        "photoURL": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500,
+          "description": "URL foto profil Google."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembuatan profil (server timestamp)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu pembaruan profil terakhir (server timestamp)."
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "createdAt", "updatedAt"]
+    },
+    "PurchasingSnapshot": {
+      "title": "PurchasingSnapshot",
+      "description": "Snapshot data kontrol purchasing per tanggal milik seorang pengguna.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "organization": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "reportDate": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "reportIsoDate": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "sourceFileName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "prSummary": { "type": "object" },
+        "hoSummary": { "type": "object" },
+        "picPr": { "type": "array" },
+        "picHo": { "type": "array" },
+        "reminders": { "type": "array" },
+        "huntingStages": { "type": "array" },
+        "huntingActivity": { "type": "array" },
+        "topUnitsPr": { "type": "array" },
+        "topUnitsHo": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "organization", "reportDate", "reportIsoDate",
+        "sourceFileName", "notes", "prSummary", "hoSummary",
+        "picPr", "picHo", "reminders", "huntingStages", "huntingActivity",
+        "topUnitsPr", "topUnitsHo", "createdAt", "updatedAt"
+      ]
+    },
+    "HuntingItem": {
+      "title": "HuntingItem",
+      "description": "Baris detail kontrol PR dan HO sesuai struktur sheet CONTROL PR DAN HO OUTSTANDING PURCHASING.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recordType": { "type": "string", "enum": ["PR", "HO"] },
+        "refCode": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "dateIn": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "division": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "itemName": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "partNumber": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "statusPr": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "qtyText": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "pic": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "startHuntingDate": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "targetLocalOnline": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "targetLn": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "lokalH": { "type": "array", "description": "Status LOKAL H1, H2, H3." },
+        "onlineH": { "type": "array", "description": "Status ONLINE H1, H2, H3." },
+        "lnH": { "type": "array", "description": "Status LN H1 sampai H6." },
+        "stage": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "isHunted": { "type": "boolean" },
+        "supplier": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "etaDate": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "priceEstimate": { "type": "number" },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "ownerId", "recordType", "refCode", "dateIn", "unit", "division",
+        "itemName", "partNumber", "statusPr", "qtyText", "pic",
+        "startHuntingDate", "targetLocalOnline", "targetLn",
+        "lokalH", "onlineH", "lnH", "stage", "isHunted",
+        "supplier", "etaDate", "priceEstimate", "notes", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Profil privat pengguna Google Auth."
+    },
+    "/users/{uid}/snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/PurchasingSnapshot" },
+      "description": "Riwayat dan data aktif snapshot purchasing control per tanggal."
+    },
+    "/users/{uid}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/HuntingItem" },
+      "description": "Baris detail PR dan HO dengan matriks LOKAL H1-H3, ONLINE H1-H3, dan LN H1-H6."
+    }
+  }
+}

@@ -1,0 +1,2 @@
+export const RESTORATION_BG_VIDEO =
+  '/assets/aistudio/downloadgram.org_AQOnfj4JT6X_tjtqdFqHXg85sVLj39bi2uegZ2kyiIA6sCwvMv7XaAs-RoUX6ddwzMB44K3Kjeq-OIRSG0iKgeHUKU6NkFxt1goxHr0_43f3113a.mp4';
